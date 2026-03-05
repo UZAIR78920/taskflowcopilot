@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TaskFlow</title>
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="logo">
+                    <span class="logo-icon">📋</span>
+                    <span class="logo-text">TaskFlow</span>
+                </div>
+                <h1>Welcome Back</h1>
+                <p>Sign in to your account to continue</p>
+            </div>
+
+            <form class="auth-form" id="login-form">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    <div class="input-icon">📧</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <button type="button" class="password-toggle" onclick="Auth.togglePasswordVisibility()">
+                            <span class="eye-icon">👁️</span>
+                        </button>
+                    </div>
+                    <div class="input-icon">🔒</div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="remember-me" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-password" onclick="Auth.showForgotPassword()">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full" onclick="Auth.login(event)">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-spinner hidden">⏳</span>
+                </button>
+            </form>
+
+            <div class="auth-divider">
+                <span>or continue with</span>
+            </div>
+
+            <div class="social-login">
+                <button class="btn btn-social btn-google" onclick="Auth.loginWithGoogle()">
+                    <span class="social-icon">🌐</span>
+                    Google
+                </button>
+                <button class="btn btn-social btn-github" onclick="Auth.loginWithGitHub()">
+                    <span class="social-icon">🐙</span>
+                    GitHub
+                </button>
+                <button class="btn btn-social btn-microsoft" onclick="Auth.loginWithMicrosoft()">
+                    <span class="social-icon">💼</span>
+                    Microsoft
+                </button>
+            </div>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            </div>
+        </div>
+
+        <div class="auth-features">
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Advanced Analytics</h3>
+                <p>Get insights into your team's productivity and project progress</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Team Collaboration</h3>
+                <p>Work seamlessly with your team using real-time chat and notifications</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Workflows</h3>
+                <p>Automate repetitive tasks and focus on what matters most</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="Auth.closeErrorModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Login Failed</h2>
+            </div>
+            <div class="modal-body">
+                <p id="error-message">Invalid email or password. Please try again.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="Auth.closeErrorModal()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="Auth.closeForgotPasswordModal()">&times;</button>
+            <div class="modal-header">
+                <h2>Reset Password</h2>
+            </div>
+            <div class="modal-body">
+                <p>Enter your email address and we'll send you a link to reset your password.</p>
+                <div class="form-group">
+                    <label for="reset-email">Email Address</label>
+                    <input type="email" id="reset-email" required placeholder="Enter your email">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="Auth.closeForgotPasswordModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="Auth.sendResetEmail()">Send Reset Link</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

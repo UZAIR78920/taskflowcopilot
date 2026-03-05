@@ -1,0 +1,77 @@
+<!-- TaskFlow Modal Components -->
+<!-- This file contains reusable modal templates -->
+
+<!-- Upgrade Modal -->
+<div id="upgrade-modal" class="modal hidden" role="dialog" aria-labelledby="upgrade-modal-title">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-header">
+            <h2 id="upgrade-modal-title">Upgrade Your Plan</h2>
+        </div>
+        <div class="modal-body">
+            <p>Upgrade to unlock premium features and increase your productivity.</p>
+            <div class="plan-features">
+                <h3>Premium Features</h3>
+                <ul>
+                    <li>Unlimited projects</li>
+                    <li>Advanced analytics</li>
+                    <li>Team collaboration tools</li>
+                    <li>Priority support</li>
+                </ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="App.closeModal('upgrade-modal')">Cancel</button>
+            <button class="btn btn-primary">Upgrade Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm Modal Template -->
+<div id="confirm-modal" class="modal hidden" role="dialog" aria-labelledby="confirm-modal-title">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-header">
+            <h2 id="confirm-modal-title">Confirm Action</h2>
+        </div>
+        <div class="modal-body">
+            <p id="confirm-modal-message">Are you sure?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="App.closeModal('confirm-modal')">Cancel</button>
+            <button class="btn btn-danger" id="confirm-modal-confirm">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Error Modal Template -->
+<div id="error-modal" class="modal hidden" role="dialog" aria-labelledby="error-modal-title">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-header">
+            <h2 id="error-modal-title">Error</h2>
+        </div>
+        <div class="modal-body">
+            <p id="error-modal-message">An error occurred. Please try again.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="App.closeModal('error-modal')">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal Template -->
+<div id="success-modal" class="modal hidden" role="dialog" aria-labelledby="success-modal-title">
+    <div class="modal-content">
+        <button class="modal-close" aria-label="Close modal">&times;</button>
+        <div class="modal-header">
+            <h2 id="success-modal-title">Success</h2>
+        </div>
+        <div class="modal-body">
+            <p id="success-modal-message">Operation completed successfully.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" onclick="App.closeModal('success-modal')">Close</button>
+        </div>
+    </div>
+</div>

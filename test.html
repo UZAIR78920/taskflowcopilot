@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 4px; }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>TaskFlow JavaScript Test</h1>
+    <div id="test-results"></div>
+
+    <script src="js/state.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // Test script
+        const results = document.getElementById('test-results');
+
+        function addResult(testName, success, message) {
+            const div = document.createElement('div');
+            div.className = `test-result ${success ? 'success' : 'error'}`;
+            div.innerHTML = `<strong>${testName}:</strong> ${message}`;
+            results.appendChild(div);
+        }
+
+        // Test AppState initialization
+        try {
+            AppState.init();
+            addResult('AppState Init', true, 'AppState initialized successfully');
+        } catch (error) {
+            addResult('AppState Init', false, `Error: ${error.message}`);
+        }
+
+        // Test Router initialization
+        try {
+            Router.init();
+            addResult('Router Init', true, 'Router initialized successfully');
+        } catch (error) {
+            addResult('Router Init', false, `Error: ${error.message}`);
+        }
+
+        // Test App initialization
+        try {
+            App.init();
+            addResult('App Init', true, 'App initialized successfully');
+        } catch (error) {
+            addResult('App Init', false, `Error: ${error.message}`);
+        }
+
+        // Test team members data
+        try {
+            if (AppState.teamMembers && AppState.teamMembers.length > 0) {
+                addResult('Team Data', true, `Found ${AppState.teamMembers.length} team members`);
+            } else {
+                addResult('Team Data', false, 'No team members found');
+            }
+        } catch (error) {
+            addResult('Team Data', false, `Error: ${error.message}`);
+        }
+
+        // Test user data
+        try {
+            if (AppState.user && AppState.user.name) {
+                addResult('User Data', true, `User: ${AppState.user.name} (${AppState.user.email})`);
+            } else {
+                addResult('User Data', false, 'No user data found');
+            }
+        } catch (error) {
+            addResult('User Data', false, `Error: ${error.message}`);
+        }
+
+        // Test view rendering methods
+        const testMethods = [
+            'renderTeamDashboard',
+            'renderTaskDetailView',
+            'renderAnalyticsDashboard',
+            'renderSettingsDashboard'
+        ];
+
+        testMethods.forEach(method => {
+            try {
+                if (typeof App[method] === 'function') {
+                    addResult(`${method}`, true, 'Method exists');
+                } else {
+                    addResult(`${method}`, false, 'Method not found');
+                }
+            } catch (error) {
+                addResult(`${method}`, false, `Error: ${error.message}`);
+            }
+        });
+
+        addResult('Test Complete', true, 'All tests finished');
+    </script>
+</body>
+</html>

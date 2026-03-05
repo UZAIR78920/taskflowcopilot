@@ -1,0 +1,50 @@
+<!-- TaskFlow Overlay Components -->
+<!-- This file contains reusable overlay templates -->
+
+<!-- Notification Panel -->
+<div id="notification-panel" class="notification-panel hidden" role="region" aria-label="Notifications">
+    <div class="notification-header">
+        <h3>Notifications</h3>
+        <button class="close-button" aria-label="Close notifications" onclick="App.toggleNotificationPanel()">&times;</button>
+    </div>
+    <div class="notification-list">
+        <p class="notification-empty">No new notifications</p>
+    </div>
+</div>
+
+<!-- Onboarding Overlay -->
+<div id="onboarding-overlay" class="onboarding-overlay hidden" role="dialog" aria-labelledby="onboarding-title">
+    <div class="onboarding-content">
+        <button class="close-button" aria-label="Close onboarding" onclick="App.closeOverlay('onboarding-overlay')">&times;</button>
+        <div class="onboarding-body">
+            <h2 id="onboarding-title">Welcome to TaskFlow</h2>
+            <p>Let's get you started with your first project</p>
+            <div class="onboarding-steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <p>Create your first project</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <p>Add team members</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <p>Start managing tasks</p>
+                </div>
+            </div>
+            <button class="btn btn-primary mt-6" onclick="App.closeOverlay('onboarding-overlay')">Get Started</button>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="loading-content">
+        <div class="spinner"></div>
+        <p id="loading-text">Loading...</p>
+    </div>
+</div>
+
+<!-- Backdrop Overlay (for general purpose) -->
+<div id="backdrop-overlay" class="backdrop-overlay hidden" role="presentation" onclick="this.classList.add('hidden')"></div>

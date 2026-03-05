@@ -1,0 +1,246 @@
+/* TaskFlow Theme System */
+
+/* ============================================
+   LIGHT THEME (Default)
+   ============================================ */
+:root,
+body.light-theme {
+    /* Primary Colors */
+    --theme-primary: #5e72e4;
+    --theme-primary-dark: #4c63d2;
+    --theme-primary-light: #8b9cf6;
+    --theme-primary-lighter: #e7eef7;
+    
+    /* Secondary Colors */
+    --theme-secondary: #825ee4;
+    --theme-secondary-dark: #6f42c1;
+    --theme-secondary-light: #a78bfa;
+    
+    /* Status Colors */
+    --theme-success: #2dce89;
+    --theme-success-light: #5ae39e;
+    --theme-success-lighter: #e3f7e3;
+    
+    --theme-warning: #f5a623;
+    --theme-warning-light: #fbb040;
+    --theme-warning-lighter: #fff3e0;
+    
+    --theme-danger: #f5365c;
+    --theme-danger-light: #fb7185;
+    --theme-danger-lighter: #ffe7eb;
+    
+    --theme-info: #11cdef;
+    --theme-info-light: #4dd9f0;
+    --theme-info-lighter: #e0f7ff;
+    
+    /* Background Colors */
+    --theme-bg-primary: #ffffff;
+    --theme-bg-secondary: #f8f9fa;
+    --theme-bg-tertiary: #f0f1f5;
+    
+    /* Surface Colors */
+    --theme-surface: #ffffff;
+    --theme-surface-alt: #f8f9fa;
+    --theme-surface-hover: #f0f1f5;
+    --theme-surface-active: #e8eaef;
+    
+    /* Text Colors */
+    --theme-text-primary: #1f2937;
+    --theme-text-secondary: #6b7280;
+    --theme-text-tertiary: #9ca3af;
+    --theme-text-inverse: #ffffff;
+    
+    /* Border Colors */
+    --theme-border: #e5e7eb;
+    --theme-border-light: #f3f4f6;
+    --theme-border-dark: #d1d5db;
+    
+    /* Overlay Colors */
+    --theme-overlay: rgba(0, 0, 0, 0.5);
+    --theme-overlay-light: rgba(0, 0, 0, 0.1);
+    
+    /* Component Colors */
+    --theme-card-bg: #ffffff;
+    --theme-card-border: #e5e7eb;
+    --theme-panel-bg: #f8f9fa;
+    --theme-panel-border: #e5e7eb;
+    --theme-input-bg: #ffffff;
+    --theme-input-border: #d1d5db;
+    --theme-input-focus: #5e72e4;
+    --theme-hover-bg: #f3f4f6;
+    
+    /* Shadow */
+    --theme-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --theme-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --theme-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --theme-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --theme-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* ============================================
+   DARK THEME
+   ============================================ */
+body.dark-theme {
+    /* Primary Colors */
+    --theme-primary: #7c8ff4;
+    --theme-primary-dark: #6a7fe8;
+    --theme-primary-light: #9ebfff;
+    --theme-primary-lighter: #2d3a6d;
+    
+    /* Secondary Colors */
+    --theme-secondary: #a78bfa;
+    --theme-secondary-dark: #9370d6;
+    --theme-secondary-light: #c9b5ff;
+    
+    /* Status Colors */
+    --theme-success: #4ade80;
+    --theme-success-light: #86efac;
+    --theme-success-lighter: #1a3a1a;
+    
+    --theme-warning: #facc15;
+    --theme-warning-light: #fde047;
+    --theme-warning-lighter: #332800;
+    
+    --theme-danger: #f87171;
+    --theme-danger-light: #fca5a5;
+    --theme-danger-lighter: #3a1a1a;
+    
+    --theme-info: #22d3ee;
+    --theme-info-light: #67e8f9;
+    --theme-info-lighter: #1a3a4a;
+    
+    /* Background Colors */
+    --theme-bg-primary: #1a1a2e;
+    --theme-bg-secondary: #16213e;
+    --theme-bg-tertiary: #0f3460;
+    
+    /* Surface Colors */
+    --theme-surface: #16213e;
+    --theme-surface-alt: #0f3460;
+    --theme-surface-hover: #1a3a5a;
+    --theme-surface-active: #2a4a7a;
+    
+    /* Text Colors */
+    --theme-text-primary: #e0e0e0;
+    --theme-text-secondary: #a0a0a0;
+    --theme-text-tertiary: #707070;
+    --theme-text-inverse: #1a1a2e;
+    
+    /* Border Colors */
+    --theme-border: #2d3a5a;
+    --theme-border-light: #1a3a5a;
+    --theme-border-dark: #4a5a7a;
+    
+    /* Overlay Colors */
+    --theme-overlay: rgba(0, 0, 0, 0.7);
+    --theme-overlay-light: rgba(0, 0, 0, 0.3);
+    
+    /* Component Colors */
+    --theme-card-bg: #16213e;
+    --theme-card-border: #2d3a5a;
+    --theme-panel-bg: #0f3460;
+    --theme-panel-border: #2d3a5a;
+    --theme-input-bg: #1a3a5a;
+    --theme-input-border: #2d3a5a;
+    --theme-input-focus: #7c8ff4;
+    --theme-hover-bg: #1a3a5a;
+    
+    /* Shadow */
+    --theme-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --theme-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.4), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --theme-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+    --theme-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+    --theme-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   PROFESSIONAL THEME (Minimal Neutral)
+   ============================================ */
+body.professional-theme {
+    /* Primary Colors */
+    --theme-primary: #2d3436;
+    --theme-primary-dark: #212529;
+    --theme-primary-light: #495057;
+    --theme-primary-lighter: #f0f0f0;
+    
+    /* Secondary Colors */
+    --theme-secondary: #6c757d;
+    --theme-secondary-dark: #5a6268;
+    --theme-secondary-light: #868e96;
+    
+    /* Status Colors */
+    --theme-success: #28a745;
+    --theme-success-light: #51cf66;
+    --theme-success-lighter: #f0f9f6;
+    
+    --theme-warning: #ffc107;
+    --theme-warning-light: #ffd43b;
+    --theme-warning-lighter: #fffbf0;
+    
+    --theme-danger: #dc3545;
+    --theme-danger-light: #ff6b6b;
+    --theme-danger-lighter: #fff5f5;
+    
+    --theme-info: #17a2b8;
+    --theme-info-light: #4dabf7;
+    --theme-info-lighter: #f0f9ff;
+    
+    /* Background Colors */
+    --theme-bg-primary: #ffffff;
+    --theme-bg-secondary: #f7f7f7;
+    --theme-bg-tertiary: #efefef;
+    
+    /* Surface Colors */
+    --theme-surface: #ffffff;
+    --theme-surface-alt: #f7f7f7;
+    --theme-surface-hover: #f0f0f0;
+    --theme-surface-active: #e8e8e8;
+    
+    /* Text Colors */
+    --theme-text-primary: #212529;
+    --theme-text-secondary: #495057;
+    --theme-text-tertiary: #6c757d;
+    --theme-text-inverse: #ffffff;
+    
+    /* Border Colors */
+    --theme-border: #dee2e6;
+    --theme-border-light: #e9ecef;
+    --theme-border-dark: #d3d5d8;
+    
+    /* Overlay Colors */
+    --theme-overlay: rgba(0, 0, 0, 0.55);
+    --theme-overlay-light: rgba(0, 0, 0, 0.1);
+    
+    /* Component Colors */
+    --theme-card-bg: #ffffff;
+    --theme-card-border: #dee2e6;
+    --theme-panel-bg: #f7f7f7;
+    --theme-panel-border: #dee2e6;
+    --theme-input-bg: #ffffff;
+    --theme-input-border: #ccc;
+    --theme-input-focus: #2d3436;
+    --theme-hover-bg: #f0f0f0;
+    
+    /* Shadow */
+    --theme-shadow-sm: 0 1px 1px rgba(0, 0, 0, 0.1);
+    --theme-shadow-base: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --theme-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.12);
+    --theme-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --theme-shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   APPLY THEME COLORS TO BASE VARIABLES
+   ============================================ */
+:root,
+body.light-theme,
+body.dark-theme,
+body.professional-theme {
+    --color-bg: var(--theme-bg-primary);
+    --color-surface: var(--theme-surface);
+    --color-surface-light: var(--theme-surface-alt);
+    --color-text: var(--theme-text-primary);
+    --color-text-secondary: var(--theme-text-secondary);
+    --color-border: var(--theme-border);
+    --color-primary: var(--theme-primary);
+}

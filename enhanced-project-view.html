@@ -1,0 +1,799 @@
+                <div id="project-view" class="view-container">
+                    <!-- Free User Limit Banner -->
+                    <div id="free-limit-banner" class="free-limit-banner hidden">
+                        <div class="banner-content">
+                            <span class="banner-icon">⚠️</span>
+                            <span class="banner-text">Free plan limit reached. Upgrade to add more tasks and team members.</span>
+                            <button class="btn btn-primary btn-sm" onclick="App.openUpgradeModal()">Upgrade</button>
+                            <button class="banner-close" onclick="App.closeFreeLimitBanner()">&times;</button>
+                        </div>
+                    </div>
+
+                    <div class="view-header">
+                        <div class="project-header-content">
+                            <div class="project-info">
+                                <h2>E-Commerce Platform</h2>
+                                <p class="project-description">Complete e-commerce solution with payment integration</p>
+                                <div class="project-meta">
+                                    <span class="project-status status-active">Active</span>
+                                    <span class="project-due-date">Due: April 15, 2026</span>
+                                </div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-primary" onclick="App.openTaskModal()">+ Add Task</button>
+                                <button class="btn btn-secondary" onclick="App.openInviteModal()">👥 Invite Member</button>
+                                <button class="btn btn-outline" onclick="App.openProjectSettings()">⚙️ Settings</button>
+                            </div>
+                        </div>
+
+                        <!-- Sprint Timeline -->
+                        <div class="sprint-timeline">
+                            <div class="timeline-header">
+                                <h3>Current Sprint: Sprint 24</h3>
+                                <div class="sprint-dates">Mar 1 - Mar 14, 2026</div>
+                            </div>
+                            <div class="timeline-progress">
+                                <div class="timeline-bar">
+                                    <div class="timeline-fill" style="width: 68%"></div>
+                                    <div class="timeline-milestones">
+                                        <div class="milestone" style="left: 25%">Day 3</div>
+                                        <div class="milestone" style="left: 50%">Day 7</div>
+                                        <div class="milestone" style="left: 75%">Day 10</div>
+                                        <div class="milestone today" style="left: 68%">Today</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sprint-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">15</span>
+                                    <span class="stat-label">Total Tasks</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">10</span>
+                                    <span class="stat-label">Completed</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">5</span>
+                                    <span class="stat-label">Remaining</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">3</span>
+                                    <span class="stat-label">Days Left</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="view-content">
+                        <!-- Enhanced Kanban Board -->
+                        <div class="kanban-section">
+                            <div class="section-header">
+                                <h3>Kanban Board</h3>
+                                <div class="kanban-controls">
+                                    <button class="btn btn-sm" onclick="App.toggleKanbanFilters()">🔍 Filter</button>
+                                    <button class="btn btn-sm" onclick="App.toggleKanbanSort()">↕️ Sort</button>
+                                    <button class="btn btn-sm" onclick="App.openBulkActions()">⚡ Bulk Actions</button>
+                                    <button class="btn btn-primary btn-sm" onclick="App.openTaskModal()">+ Add Task</button>
+                                </div>
+                            </div>
+
+                            <!-- Kanban Filters (Hidden by default) -->
+                            <div id="kanban-filters" class="kanban-filters hidden">
+                                <div class="filter-group">
+                                    <label>Priority:</label>
+                                    <select id="filter-priority">
+                                        <option value="">All</option>
+                                        <option value="high">High</option>
+                                        <option value="medium">Medium</option>
+                                        <option value="low">Low</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>Assignee:</label>
+                                    <select id="filter-assignee">
+                                        <option value="">All</option>
+                                        <option value="alice">Alice Johnson</option>
+                                        <option value="bob">Bob Smith</option>
+                                        <option value="charlie">Charlie Brown</option>
+                                        <option value="diana">Diana Wilson</option>
+                                        <option value="eva">Eva Davis</option>
+                                    </select>
+                                </div>
+                                <div class="filter-group">
+                                    <label>Labels:</label>
+                                    <select id="filter-labels">
+                                        <option value="">All</option>
+                                        <option value="frontend">Frontend</option>
+                                        <option value="backend">Backend</option>
+                                        <option value="design">Design</option>
+                                        <option value="testing">Testing</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-sm" onclick="App.applyFilters()">Apply</button>
+                                <button class="btn btn-link btn-sm" onclick="App.clearFilters()">Clear All</button>
+                            </div>
+
+                            <div class="kanban-board" id="kanban-board">
+                                <!-- Backlog Column -->
+                                <div class="kanban-column" data-status="backlog">
+                                    <div class="kanban-column-header">
+                                        <h4>📋 Backlog</h4>
+                                        <span class="column-count">8</span>
+                                        <button class="column-menu-btn" onclick="App.showColumnMenu('backlog')">⋯</button>
+                                    </div>
+                                    <div class="kanban-cards" id="backlog-cards">
+                                        <div class="kanban-card" data-task-id="1" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Setup CI/CD pipeline</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-high">High</span>
+                                                    <span class="task-label label-devops">DevOps</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Configure automated deployment pipeline with GitHub Actions</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">2/3</span>
+                                                </div>
+                                                <div class="due-date overdue">Mar 3</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">D</div>
+                                                    <div class="avatar-small">C</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 1)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="kanban-card" data-task-id="2" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Write API documentation</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-medium">Medium</span>
+                                                    <span class="task-label label-backend">Backend</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Document all REST API endpoints with examples</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">0/5</span>
+                                                </div>
+                                                <div class="due-date">Mar 8</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">C</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 2)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="column-footer">
+                                        <button class="add-task-btn" onclick="App.addTaskToColumn('backlog')">+ Add Task</button>
+                                    </div>
+                                </div>
+
+                                <!-- To Do Column -->
+                                <div class="kanban-column" data-status="todo">
+                                    <div class="kanban-column-header">
+                                        <h4>📝 To Do</h4>
+                                        <span class="column-count">5</span>
+                                        <button class="column-menu-btn" onclick="App.showColumnMenu('todo')">⋯</button>
+                                    </div>
+                                    <div class="kanban-cards" id="todo-cards">
+                                        <div class="kanban-card" data-task-id="3" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Design product catalog</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-high">High</span>
+                                                    <span class="task-label label-design">Design</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Create wireframes and mockups for the product catalog page</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">1/2</span>
+                                                </div>
+                                                <div class="due-date">Mar 10</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">A</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 3)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="kanban-card" data-task-id="4" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Setup payment gateway</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-medium">Medium</span>
+                                                    <span class="task-label label-backend">Backend</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Integrate Stripe payment processing</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">0/4</span>
+                                                </div>
+                                                <div class="due-date">Mar 12</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">B</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 4)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="column-footer">
+                                        <button class="add-task-btn" onclick="App.addTaskToColumn('todo')">+ Add Task</button>
+                                    </div>
+                                </div>
+
+                                <!-- In Progress Column -->
+                                <div class="kanban-column" data-status="inprogress">
+                                    <div class="kanban-column-header">
+                                        <h4>⚡ In Progress</h4>
+                                        <span class="column-count">3</span>
+                                        <button class="column-menu-btn" onclick="App.showColumnMenu('inprogress')">⋯</button>
+                                    </div>
+                                    <div class="kanban-cards" id="inprogress-cards">
+                                        <div class="kanban-card" data-task-id="5" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Implement user authentication</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-high">High</span>
+                                                    <span class="task-label label-frontend">Frontend</span>
+                                                    <span class="task-label label-backend">Backend</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Add login and registration functionality with JWT tokens</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">3/5</span>
+                                                </div>
+                                                <div class="due-date">Mar 10</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">B</div>
+                                                    <div class="avatar-small">C</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 5)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="kanban-card" data-task-id="6" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Design homepage mockup</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-medium">Medium</span>
+                                                    <span class="task-label label-design">Design</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Create final homepage design with responsive layout</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">2/2</span>
+                                                </div>
+                                                <div class="due-date">Mar 8</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">A</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 6)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="column-footer">
+                                        <button class="add-task-btn" onclick="App.addTaskToColumn('inprogress')">+ Add Task</button>
+                                    </div>
+                                </div>
+
+                                <!-- Testing Column -->
+                                <div class="kanban-column" data-status="testing">
+                                    <div class="kanban-column-header">
+                                        <h4>🧪 Testing</h4>
+                                        <span class="column-count">2</span>
+                                        <button class="column-menu-btn" onclick="App.showColumnMenu('testing')">⋯</button>
+                                    </div>
+                                    <div class="kanban-cards" id="testing-cards">
+                                        <div class="kanban-card" data-task-id="7" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Update user profile</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-low">Low</span>
+                                                    <span class="task-label label-frontend">Frontend</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Add profile editing functionality with form validation</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">1/1</span>
+                                                </div>
+                                                <div class="due-date">Mar 6</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">C</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 7)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="column-footer">
+                                        <button class="add-task-btn" onclick="App.addTaskToColumn('testing')">+ Add Task</button>
+                                    </div>
+                                </div>
+
+                                <!-- Completed Column -->
+                                <div class="kanban-column" data-status="completed">
+                                    <div class="kanban-column-header">
+                                        <h4>✅ Completed</h4>
+                                        <span class="column-count">14</span>
+                                        <button class="column-menu-btn" onclick="App.showColumnMenu('completed')">⋯</button>
+                                    </div>
+                                    <div class="kanban-cards" id="completed-cards">
+                                        <div class="kanban-card completed" data-task-id="8" draggable="true">
+                                            <div class="kanban-card-header">
+                                                <h5>Setup project repository</h5>
+                                                <div class="card-badges">
+                                                    <span class="priority-badge priority-medium">Medium</span>
+                                                    <span class="task-label label-devops">DevOps</span>
+                                                </div>
+                                            </div>
+                                            <p class="kanban-card-description">Initialize Git repository and CI/CD pipeline</p>
+                                            <div class="task-metadata">
+                                                <div class="subtasks">
+                                                    <span class="subtask-count">3/3</span>
+                                                </div>
+                                                <div class="due-date completed">Completed</div>
+                                            </div>
+                                            <div class="kanban-card-footer">
+                                                <div class="card-assignees">
+                                                    <div class="avatar-small">D</div>
+                                                </div>
+                                                <div class="card-actions">
+                                                    <button class="card-action-btn" onclick="App.showTaskContextMenu(event, 8)">⋯</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="column-footer">
+                                        <button class="add-task-btn" onclick="App.addTaskToColumn('completed')">+ Add Task</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sprint Comparison Panel -->
+                        <div class="sprint-comparison-panel">
+                            <div class="section-header">
+                                <h3>Sprint Comparison</h3>
+                                <div class="comparison-controls">
+                                    <select id="sprint-compare-select">
+                                        <option value="23">Sprint 23</option>
+                                        <option value="22">Sprint 22</option>
+                                        <option value="21">Sprint 21</option>
+                                    </select>
+                                    <button class="btn btn-sm" onclick="App.compareSprints()">Compare</button>
+                                </div>
+                            </div>
+                            <div class="comparison-grid">
+                                <div class="comparison-item">
+                                    <h4>Current Sprint (24)</h4>
+                                    <div class="comparison-metrics">
+                                        <div class="metric">
+                                            <span class="metric-label">Tasks Completed</span>
+                                            <span class="metric-value">10/15</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 67%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="metric">
+                                            <span class="metric-label">Story Points</span>
+                                            <span class="metric-value">45/68</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 66%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="metric">
+                                            <span class="metric-label">Velocity</span>
+                                            <span class="metric-value">22.5</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="comparison-item">
+                                    <h4>Previous Sprint (23)</h4>
+                                    <div class="comparison-metrics">
+                                        <div class="metric">
+                                            <span class="metric-label">Tasks Completed</span>
+                                            <span class="metric-value">12/14</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 86%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="metric">
+                                            <span class="metric-label">Story Points</span>
+                                            <span class="metric-value">52/58</span>
+                                            <div class="metric-bar">
+                                                <div class="metric-fill" style="width: 90%"></div>
+                                            </div>
+                                        </div>
+                                        <div class="metric">
+                                            <span class="metric-label">Velocity</span>
+                                            <span class="metric-value">26.0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Team Workload Section -->
+                        <div class="team-workload-section">
+                            <div class="section-header">
+                                <h3>Team Workload</h3>
+                                <div class="workload-controls">
+                                    <button class="btn btn-sm" onclick="App.toggleWorkloadView()">📊 View Chart</button>
+                                </div>
+                            </div>
+                            <div class="workload-grid">
+                                <div class="workload-item">
+                                    <div class="workload-header">
+                                        <div class="member-info">
+                                            <div class="avatar-medium">A</div>
+                                            <div class="member-details">
+                                                <span class="member-name">Alice Johnson</span>
+                                                <span class="member-role">UI/UX Designer</span>
+                                            </div>
+                                        </div>
+                                        <span class="workload-percentage">85%</span>
+                                    </div>
+                                    <div class="workload-bar">
+                                        <div class="workload-fill" style="width: 85%"></div>
+                                    </div>
+                                    <div class="workload-tasks">
+                                        <span>3 active tasks</span>
+                                        <span>2.5 days capacity</span>
+                                    </div>
+                                </div>
+
+                                <div class="workload-item">
+                                    <div class="workload-header">
+                                        <div class="member-info">
+                                            <div class="avatar-medium">B</div>
+                                            <div class="member-details">
+                                                <span class="member-name">Bob Smith</span>
+                                                <span class="member-role">Frontend Developer</span>
+                                            </div>
+                                        </div>
+                                        <span class="workload-percentage">92%</span>
+                                    </div>
+                                    <div class="workload-bar">
+                                        <div class="workload-fill high-workload" style="width: 92%"></div>
+                                    </div>
+                                    <div class="workload-tasks">
+                                        <span>4 active tasks</span>
+                                        <span>1.2 days capacity</span>
+                                    </div>
+                                </div>
+
+                                <div class="workload-item">
+                                    <div class="workload-header">
+                                        <div class="member-info">
+                                            <div class="avatar-medium">C</div>
+                                            <div class="member-details">
+                                                <span class="member-name">Charlie Brown</span>
+                                                <span class="member-role">Backend Developer</span>
+                                            </div>
+                                        </div>
+                                        <span class="workload-percentage">78%</span>
+                                    </div>
+                                    <div class="workload-bar">
+                                        <div class="workload-fill" style="width: 78%"></div>
+                                    </div>
+                                    <div class="workload-tasks">
+                                        <span>3 active tasks</span>
+                                        <span>3.1 days capacity</span>
+                                    </div>
+                                </div>
+
+                                <div class="workload-item">
+                                    <div class="workload-header">
+                                        <div class="member-info">
+                                            <div class="avatar-medium">D</div>
+                                            <div class="member-details">
+                                                <span class="member-name">Diana Wilson</span>
+                                                <span class="member-role">Project Manager</span>
+                                            </div>
+                                        </div>
+                                        <span class="workload-percentage">65%</span>
+                                    </div>
+                                    <div class="workload-bar">
+                                        <div class="workload-fill" style="width: 65%"></div>
+                                    </div>
+                                    <div class="workload-tasks">
+                                        <span>2 active tasks</span>
+                                        <span>4.8 days capacity</span>
+                                    </div>
+                                </div>
+
+                                <div class="workload-item">
+                                    <div class="workload-header">
+                                        <div class="member-info">
+                                            <div class="avatar-medium">E</div>
+                                            <div class="member-details">
+                                                <span class="member-name">Eva Davis</span>
+                                                <span class="member-role">QA Engineer</span>
+                                            </div>
+                                        </div>
+                                        <span class="workload-percentage">71%</span>
+                                    </div>
+                                    <div class="workload-bar">
+                                        <div class="workload-fill" style="width: 71%"></div>
+                                    </div>
+                                    <div class="workload-tasks">
+                                        <span>2 active tasks</span>
+                                        <span>3.9 days capacity</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Section with Enhanced Features -->
+                        <div class="project-bottom-section">
+                            <!-- Enhanced Project Chat -->
+                            <div class="project-section chat-section">
+                                <div class="section-header">
+                                    <h3>💬 Project Chat</h3>
+                                    <div class="chat-controls">
+                                        <button class="btn btn-link btn-sm" onclick="App.openFullChat()">View Full Chat</button>
+                                        <button class="btn btn-link btn-sm" onclick="App.toggleChatNotifications()">🔔</button>
+                                    </div>
+                                </div>
+                                <div class="chat-messages" id="chat-messages">
+                                    <div class="chat-message">
+                                        <div class="message-avatar">
+                                            <div class="avatar-small">A</div>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="message-author">Alice Johnson</span>
+                                                <span class="message-time">2 hours ago</span>
+                                            </div>
+                                            <p class="message-text">Just finished the homepage mockup. Ready for review! 🎨</p>
+                                            <div class="message-attachments">
+                                                <div class="attachment">
+                                                    <span class="attachment-icon">🖼️</span>
+                                                    <span class="attachment-name">homepage-mockup.png</span>
+                                                    <span class="attachment-size">2.3 MB</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message">
+                                        <div class="message-avatar">
+                                            <div class="avatar-small">B</div>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="message-author">Bob Smith</span>
+                                                <span class="message-time">1 hour ago</span>
+                                            </div>
+                                            <p class="message-text">Looks great! I'll start implementing the authentication flow. The API endpoints are ready.</p>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message system-message">
+                                        <div class="message-content">
+                                            <p class="message-text">📊 <strong>Diana Wilson</strong> updated project progress to 75%</p>
+                                            <span class="message-time">45 min ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="chat-message">
+                                        <div class="message-avatar">
+                                            <div class="avatar-small">D</div>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="message-author">Diana Wilson</span>
+                                                <span class="message-time">30 min ago</span>
+                                            </div>
+                                            <p class="message-text">Sprint planning meeting scheduled for tomorrow at 10 AM. Please review the agenda.</p>
+                                            <div class="message-attachments">
+                                                <div class="attachment">
+                                                    <span class="attachment-icon">📄</span>
+                                                    <span class="attachment-name">sprint-24-agenda.pdf</span>
+                                                    <span class="attachment-size">156 KB</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="chat-input-section">
+                                    <div class="chat-input">
+                                        <input type="text" id="chat-input-field" class="chat-input-field" placeholder="Type a message..." />
+                                        <button class="btn btn-secondary btn-sm" onclick="App.openAttachmentModal()">📎</button>
+                                        <button class="btn btn-primary btn-sm" onclick="App.sendChatMessage()">Send</button>
+                                    </div>
+                                    <div class="chat-typing" id="chat-typing" style="display: none;">
+                                        <span>Alice is typing...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Activity Timeline -->
+                            <div class="project-section activity-section">
+                                <div class="section-header">
+                                    <h3>📈 Activity Timeline</h3>
+                                    <div class="activity-controls">
+                                        <button class="btn btn-link btn-sm" onclick="App.filterActivity('all')">All</button>
+                                        <button class="btn btn-link btn-sm" onclick="App.filterActivity('tasks')">Tasks</button>
+                                        <button class="btn btn-link btn-sm" onclick="App.filterActivity('team')">Team</button>
+                                    </div>
+                                </div>
+                                <div class="activity-timeline" id="activity-timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">✅</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text"><strong>Alice Johnson</strong> completed task "Design homepage mockup"</p>
+                                            <span class="timeline-time">2 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">📝</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text"><strong>Bob Smith</strong> created new task "Implement user authentication"</p>
+                                            <span class="timeline-time">3 hours ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">👥</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text"><strong>Eva Davis</strong> joined the project as QA Engineer</p>
+                                            <span class="timeline-time">1 day ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">📊</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text">Project progress updated to 75% (18/24 tasks completed)</p>
+                                            <span class="timeline-time">2 days ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">🏷️</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text"><strong>Diana Wilson</strong> added label "High Priority" to 3 tasks</p>
+                                            <span class="timeline-time">2 days ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-icon">📎</div>
+                                        <div class="timeline-content">
+                                            <p class="timeline-text"><strong>Charlie Brown</strong> uploaded "api-specs-v2.json" to task "Setup payment gateway"</p>
+                                            <span class="timeline-time">3 days ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Enhanced Analytics Section -->
+                            <div class="project-section analytics-section">
+                                <div class="section-header">
+                                    <h3>📊 Project Analytics</h3>
+                                    <div class="analytics-controls">
+                                        <button class="btn btn-link btn-sm" onclick="App.openFullAnalytics()">View Full Analytics</button>
+                                        <button class="btn btn-link btn-sm" onclick="App.exportAnalytics()">📥 Export</button>
+                                    </div>
+                                </div>
+                                <div class="analytics-grid">
+                                    <!-- Task Status Distribution -->
+                                    <div class="chart-container">
+                                        <h4>Task Status Distribution</h4>
+                                        <canvas id="taskStatusChart" width="200" height="200"></canvas>
+                                        <div class="chart-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #e3f2fd;"></span>
+                                                <span>Backlog (32%)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #fff3e0;"></span>
+                                                <span>To Do (20%)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #f3e5f5;"></span>
+                                                <span>In Progress (12%)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #e8f5e8;"></span>
+                                                <span>Testing (8%)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #2dce89;"></span>
+                                                <span>Completed (28%)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Sprint Burndown -->
+                                    <div class="chart-container">
+                                        <h4>Sprint Burndown</h4>
+                                        <canvas id="sprintBurndownChart" width="300" height="200"></canvas>
+                                        <div class="chart-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #5e72e4;"></span>
+                                                <span>Planned</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #2dce89;"></span>
+                                                <span>Actual</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Team Productivity -->
+                                    <div class="chart-container">
+                                        <h4>Team Productivity</h4>
+                                        <canvas id="productivityChart" width="300" height="200"></canvas>
+                                        <div class="chart-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #5e72e4;"></span>
+                                                <span>Tasks Completed</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #f5a623;"></span>
+                                                <span>Story Points</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Task Distribution by Member -->
+                                    <div class="chart-container">
+                                        <h4>Task Distribution</h4>
+                                        <canvas id="taskDistributionChart" width="300" height="200"></canvas>
+                                        <div class="chart-legend">
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #5e72e4;"></span>
+                                                <span>Alice (3)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #2dce89;"></span>
+                                                <span>Bob (4)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #f5a623;"></span>
+                                                <span>Charlie (3)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #fb6340;"></span>
+                                                <span>Diana (2)</span>
+                                            </div>
+                                            <div class="legend-item">
+                                                <span class="legend-color" style="background-color: #8965e0;"></span>
+                                                <span>Eva (2)</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>

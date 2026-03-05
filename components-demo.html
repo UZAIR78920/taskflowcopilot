@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Component Library</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/icons.css">
+    
+    <style>
+        body {
+            padding: var(--space-8);
+        }
+        
+        .demo-section {
+            margin-bottom: var(--space-12);
+            padding-bottom: var(--space-8);
+            border-bottom: 1px solid var(--theme-border);
+        }
+        
+        .demo-section h2 {
+            margin-top: 0;
+            margin-bottom: var(--space-6);
+            color: var(--theme-text-primary);
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+        
+        .demo-item {
+            padding: var(--space-4);
+            border: 1px solid var(--theme-border);
+            border-radius: var(--radius-md);
+            background-color: var(--theme-surface);
+        }
+        
+        .theme-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: var(--space-2);
+            z-index: 1000;
+        }
+        
+        .theme-btn {
+            padding: var(--space-3) var(--space-4);
+            border: 1px solid var(--theme-border);
+            background-color: var(--theme-surface);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .theme-btn:hover {
+            background-color: var(--theme-hover-bg);
+        }
+        
+        .theme-btn.active {
+            background-color: var(--theme-primary);
+            color: var(--theme-text-inverse);
+            border-color: var(--theme-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Selector -->
+    <div class="theme-selector">
+        <button class="theme-btn active" onclick="switchTheme('light-theme')">Light</button>
+        <button class="theme-btn" onclick="switchTheme('dark-theme')">Dark</button>
+        <button class="theme-btn" onclick="switchTheme('professional-theme')">Pro</button>
+    </div>
+
+    <div class="container">
+        <h1>TaskFlow Component Library</h1>
+        <p>Interactive component showcase with all three themes</p>
+
+        <!-- ============================================
+             BUTTONS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Buttons</h2>
+            
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <button class="btn btn-primary">Primary</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-secondary">Secondary</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-success">Success</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-warning">Warning</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-danger">Danger</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-info">Info</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-outline">Outline</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-primary btn-small">Small</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-primary btn-large">Large</button>
+                </div>
+                <div class="demo-item">
+                    <button class="btn btn-primary" disabled>Disabled</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             CARDS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Cards</h2>
+            
+            <div class="demo-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Card Title</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This is a standard card component with header and body.</p>
+                    </div>
+                </div>
+
+                <div class="card card-success">
+                    <div class="card-header">
+                        <h3>Success Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This card has a success accent color.</p>
+                    </div>
+                </div>
+
+                <div class="card card-warning">
+                    <div class="card-header">
+                        <h3>Warning Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This card has a warning accent color.</p>
+                    </div>
+                </div>
+
+                <div class="card card-danger">
+                    <div class="card-header">
+                        <h3>Danger Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This card has a danger accent color.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PANELS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Panels (Collapsible)</h2>
+            
+            <div class="panel" style="max-width: 500px;">
+                <div class="panel-header" onclick="togglePanel(this)">
+                    <span class="panel-icon">📊</span>
+                    <h3>Project Overview</h3>
+                    <button class="panel-toggle">▼</button>
+                </div>
+                <div class="panel-body">
+                    <p>This is a collapsible panel. Click the header to expand/collapse.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             KANBAN CARDS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Kanban Cards</h2>
+            
+            <div class="demo-grid">
+                <div class="kanban-card">
+                    <div class="kanban-card-header">
+                        <h4 class="kanban-card-title">Design Homepage</h4>
+                        <span class="kanban-card-label">Design</span>
+                    </div>
+                    <p class="kanban-card-description">Create mockups for the new homepage design</p>
+                    <div class="kanban-card-footer">
+                        <span class="kanban-card-priority kanban-card-priority-high"></span>
+                        <span>Due: Mar 15</span>
+                    </div>
+                </div>
+
+                <div class="kanban-card">
+                    <div class="kanban-card-header">
+                        <h4 class="kanban-card-title">Fix Bug #234</h4>
+                        <span class="kanban-card-label kanban-card-label-danger">Bug</span>
+                    </div>
+                    <p class="kanban-card-description">Login issue on mobile devices</p>
+                    <div class="kanban-card-footer">
+                        <span class="kanban-card-priority kanban-card-priority-high"></span>
+                        <span>Due: Mar 10</span>
+                    </div>
+                </div>
+
+                <div class="kanban-card">
+                    <div class="kanban-card-header">
+                        <h4 class="kanban-card-title">API Integration</h4>
+                        <span class="kanban-card-label kanban-card-label-success">Feature</span>
+                    </div>
+                    <p class="kanban-card-description">Integrate REST API endpoints</p>
+                    <div class="kanban-card-footer">
+                        <span class="kanban-card-priority kanban-card-priority-medium"></span>
+                        <span>Due: Mar 20</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             PROGRESS BARS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Progress Bars</h2>
+            
+            <div style="max-width: 500px;">
+                <div class="progress-with-label" style="margin-bottom: var(--space-6);">
+                    <span class="progress-label">75%</span>
+                    <div class="progress" style="flex: 1;">
+                        <div class="progress-bar" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-with-label" style="margin-bottom: var(--space-6);">
+                    <span class="progress-label">Success</span>
+                    <div class="progress" style="flex: 1;">
+                        <div class="progress-bar progress-bar-success" style="width: 100%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-with-label" style="margin-bottom: var(--space-6);">
+                    <span class="progress-label">Warning</span>
+                    <div class="progress" style="flex: 1;">
+                        <div class="progress-bar progress-bar-warning" style="width: 60%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-with-label">
+                    <span class="progress-label">Danger</span>
+                    <div class="progress" style="flex: 1;">
+                        <div class="progress-bar progress-bar-danger" style="width: 30%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             AVATARS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Avatars</h2>
+            
+            <div style="display: flex; gap: var(--space-8); flex-wrap: wrap; align-items: center;">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4);">
+                    <h4>Small</h4>
+                    <div style="display: flex; gap: var(--space-4);">
+                        <div class="avatar avatar-small avatar-primary">AB</div>
+                        <div class="avatar avatar-small avatar-success">CD</div>
+                        <div class="avatar avatar-small avatar-warning">EF</div>
+                        <div class="avatar avatar-small avatar-danger">GH</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4);">
+                    <h4>Medium</h4>
+                    <div style="display: flex; gap: var(--space-4);">
+                        <div class="avatar avatar-medium avatar-primary">JK</div>
+                        <div class="avatar avatar-medium avatar-info">LM</div>
+                        <div class="avatar avatar-medium avatar-secondary">NO</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-4);">
+                    <h4>Avatar Group</h4>
+                    <div class="avatar-group">
+                        <div class="avatar avatar-medium avatar-primary">A</div>
+                        <div class="avatar avatar-medium avatar-success">B</div>
+                        <div class="avatar avatar-medium avatar-warning">C</div>
+                        <span style="margin-left: var(--space-4); color: var(--theme-text-secondary);">+5</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             BADGES
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Badges</h2>
+            
+            <div style="display: flex; gap: var(--space-4); flex-wrap: wrap;">
+                <span class="badge">Primary</span>
+                <span class="badge badge-success">Success</span>
+                <span class="badge badge-warning">Warning</span>
+                <span class="badge badge-danger">Danger</span>
+                <span class="badge badge-info">Info</span>
+                <span class="badge badge-outline">Outline</span>
+            </div>
+        </div>
+
+        <!-- ============================================
+             TOOLTIPS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Tooltips</h2>
+            
+            <div style="display: flex; gap: var(--space-8); flex-wrap: wrap; padding: var(--space-12) var(--space-0);">
+                <div class="tooltip-container">
+                    <button class="btn btn-primary">Hover Me</button>
+                    <div class="tooltip">Top tooltip</div>
+                </div>
+
+                <div class="tooltip-container">
+                    <button class="btn btn-secondary">Bottom</button>
+                    <div class="tooltip tooltip-bottom">Bottom tooltip text here</div>
+                </div>
+
+                <div class="tooltip-container">
+                    <button class="btn btn-success">Right</button>
+                    <div class="tooltip tooltip-right">Right side tooltip with longer text</div>
+                </div>
+
+                <div class="tooltip-container">
+                    <button class="btn btn-danger">Left</button>
+                    <div class="tooltip tooltip-left">Left side tooltip content</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             ICONS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Icon System</h2>
+            
+            <div class="icon-library">
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">📊</span>
+                    <span class="icon-library-item-name">Dashboard</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">📁</span>
+                    <span class="icon-library-item-name">Projects</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">✓</span>
+                    <span class="icon-library-item-name">Tasks</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">👥</span>
+                    <span class="icon-library-item-name">Team</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">💬</span>
+                    <span class="icon-library-item-name">Chat</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">📄</span>
+                    <span class="icon-library-item-name">Files</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">🔔</span>
+                    <span class="icon-library-item-name">Notifications</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">⚙️</span>
+                    <span class="icon-library-item-name">Settings</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">✏️</span>
+                    <span class="icon-library-item-name">Edit</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">❌</span>
+                    <span class="icon-library-item-name">Delete</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">💾</span>
+                    <span class="icon-library-item-name">Save</span>
+                </div>
+                <div class="icon-library-item">
+                    <span style="font-size: 32px;">🔍</span>
+                    <span class="icon-library-item-name">Search</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             ANIMATIONS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Animations</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-6);">
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: fadeInDown 0.6s ease-out; margin-bottom: var(--space-2);">↓</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Fade In Down</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: scaleIn 0.6s ease-out; margin-bottom: var(--space-2);">⬆</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Scale In</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: slideInLeft 0.6s ease-out; margin-bottom: var(--space-2);">→</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Slide In Left</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: bounce 1s ease-in-out infinite; margin-bottom: var(--space-2);">⬆️</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Bounce</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: spin 2s linear infinite; margin-bottom: var(--space-2);">🔄</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Spin</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 32px; animation: pulse 2s ease-in-out infinite; margin-bottom: var(--space-2);">💡</div>
+                    <p style="font-size: var(--font-size-sm); color: var(--theme-text-secondary);">Pulse</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             LOADING STATES
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Loading States</h2>
+            
+            <div style="display: flex; gap: var(--space-8); align-items: center; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div class="spinner" style="margin: 0 auto var(--space-4);"></div>
+                    <p>Default Spinner</p>
+                </div>
+                <div style="text-align: center;">
+                    <div class="spinner spinner-success" style="margin: 0 auto var(--space-4);"></div>
+                    <p>Success Spinner</p>
+                </div>
+                <div style="text-align: center;">
+                    <div class="spinner spinner-warning" style="margin: 0 auto var(--space-4);"></div>
+                    <p>Warning Spinner</p>
+                </div>
+                <div style="text-align: center;">
+                    <div class="skeleton skeleton-card" style="width: 200px; margin: 0 auto var(--space-4);"></div>
+                    <p>Skeleton Loading</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================
+             FORM ELEMENTS
+             ============================================ -->
+        <div class="demo-section">
+            <h2>Form Elements</h2>
+            
+            <div style="max-width: 500px;">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" placeholder="Enter your username">
+                    <span class="form-text">This is a help text below the input</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea placeholder="Enter description"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select>
+                        <option>Select a category</option>
+                        <option>Design</option>
+                        <option>Development</option>
+                        <option>Marketing</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; gap: var(--space-4);">
+                    <button class="btn btn-primary">Submit</button>
+                    <button class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Theme switching
+        function switchTheme(theme) {
+            const body = document.body;
+            const themes = ['light-theme', 'dark-theme', 'professional-theme'];
+            
+            themes.forEach(t => body.classList.remove(t));
+            body.classList.add(theme);
+            
+            localStorage.setItem('taskflow_theme', theme);
+            
+            // Update button states
+            document.querySelectorAll('.theme-btn').forEach((btn, index) => {
+                btn.classList.remove('active');
+            });
+            
+            const activeBtn = document.querySelector(`[onclick="switchTheme('${theme}')"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+        
+        // Load saved theme
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('taskflow_theme') || 'light-theme';
+            switchTheme(savedTheme);
+        });
+        
+        // Panel toggle
+        function togglePanel(header) {
+            const body = header.nextElementSibling;
+            const toggle = header.querySelector('.panel-toggle');
+            
+            body.classList.toggle('collapsed');
+            toggle.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>
